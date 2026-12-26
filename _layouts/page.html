@@ -3,8 +3,11 @@ layout: default
 ---
 
 <article class="reading">
-  <header class="reading-header">
+  <header class="reading-header page-header">
     <h1>{{ page.title | escape }}</h1>
+    {% if page.subtitle %}
+      <p>{{ page.subtitle | escape | newline_to_br }}</p>
+    {% endif %}
   </header>
   <div class="prose">
     {{ content }}

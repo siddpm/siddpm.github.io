@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "On Project Euler"
-description: "Rediscovering the joy of solving math problems with computation."
+description: "Solving math problems of no material value."
 ---
 
 
