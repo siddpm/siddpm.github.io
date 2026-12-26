@@ -1,6 +1,7 @@
 ---
-layout: default
+layout: post
 title: "On Project Euler"
+description: "Rediscovering the joy of solving math problems with computation."
 ---
 
 

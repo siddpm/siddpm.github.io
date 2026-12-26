@@ -2,25 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>{{ page.title }} | {{ site.title }}</title>
-  <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
 </head>
 <body>
-  <header>
-    <h1><a href="{{ "/" | relative_url }}">{{ site.title }}</a></h1>
-    <p>{{ site.description }}</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header frame">
+    <a class="wordmark" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>
+      {{ site.title | escape }}
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+    </nav>
   </header>
 
-  <main class="post-content">
-    {% if page.title %}
-      <h1>{{ page.title }}</h1>
-    {% endif %}
+  <main class="frame" id="main">
     {{ content }}
   </main>
-  
 
-  <footer>
-    <p>© {{ site.time | date: "%Y" }} {{ site.author }}</p>
+  <footer class="site-footer frame">
+    <span>© {{ site.time | date: '%Y' }} {{ site.author | escape }}</span>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS feed <span aria-hidden="true">↗</span></a>
   </footer>
 </body>
 </html>

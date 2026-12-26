@@ -1,3 +1,6 @@
-title: Sid's Blog
-description: Filtered thoughts
-theme: minima
+title: Sid Mukkamala
+description: Blog and publications by Sid Mukkamala.
+author: Sid Mukkamala
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
