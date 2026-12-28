@@ -1,0 +1,8 @@
+{%- assign description = include.text | escape -%}
+{%- if include.emphasis and include.emphasis != empty -%}
+  {%- assign emphasis = include.emphasis | escape -%}
+  {%- assign strong = emphasis | prepend: '<strong>' | append: '</strong>' -%}
+  {{- description | replace_first: emphasis, strong -}}
+{%- else -%}
+  {{- description -}}
+{%- endif -%}

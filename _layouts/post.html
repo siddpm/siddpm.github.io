@@ -8,7 +8,7 @@ layout: default
     <time class="label" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
     <h1>{{ page.title | escape }}</h1>
     {% if page.description %}
-      <p>{{ page.description | escape }}</p>
+      <p>{% include post-description.html text=page.description emphasis=page.description_emphasis %}</p>
     {% endif %}
   </header>
   <div class="prose">

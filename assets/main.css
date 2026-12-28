@@ -214,36 +214,6 @@ main {
   color: var(--muted);
 }
 
-.archive {
-  margin-top: 3rem;
-}
-
-.archive-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.archive-list a {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: .4rem 1.5rem;
-  padding-block: .9rem;
-  border-bottom: 1px solid var(--line);
-  font: 1.6rem/1.2 var(--serif);
-  text-decoration: none;
-}
-
-.archive-list a:hover span {
-  text-decoration: underline;
-}
-
-.archive-list time {
-  color: var(--muted);
-}
-
 .reading {
   max-width: 44rem;
   margin-inline: auto;

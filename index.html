@@ -11,30 +11,14 @@ layout: default
 
 <section class="home-section" id="blog-panel" aria-labelledby="blog-title">
   <h2 class="home-section-title" id="blog-title">Blog</h2>
-  {% assign latest = site.posts.first %}
-  {% if latest %}
+  {% for post in site.posts %}
   <article class="essay-entry">
-    <time class="label" datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: '%B %-d, %Y' }}</time>
-    <h3><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h3>
-    <p>{{ latest.description | default: latest.excerpt | strip_html | strip_newlines | truncatewords: 34 | escape }}</p>
+    <time class="label" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+    {% assign summary = post.description | default: post.excerpt | strip_html | strip_newlines | truncatewords: 34 %}
+    <p>{% include post-description.html text=summary emphasis=post.description_emphasis %}</p>
   </article>
-  {% endif %}
-
-  {% if site.posts.size > 1 %}
-  <section class="archive" aria-labelledby="archive-title">
-    <h3 class="label" id="archive-title">Earlier essays</h3>
-    <ul class="archive-list">
-      {% for post in site.posts offset:1 %}
-      <li>
-        <a href="{{ post.url | relative_url }}">
-          <span>{{ post.title | escape }}</span>
-          <time class="label" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %-d, %Y' }}</time>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
+  {% endfor %}
 </section>
 
 <section class="home-section" id="publications-panel" aria-labelledby="publications-title">
